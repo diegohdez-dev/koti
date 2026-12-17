@@ -40,6 +40,11 @@ The 15 PDFs are fictional and deliberately hard: messy tables, a letter with no 
 3. **The buyer clicks "Comparar con Koti".** Code normalizes the alternatives, an agent looks into the history and recommends, and the result shows up in the RFQ's Koti tab.
 4. **The buyer reviews and confirms** the order in Odoo.
 
+<p align="center">
+  <img src="docs/img/odoo-koti.png" width="720" alt="Koti tab in an Odoo RFQ showing the recommendation">
+  <br><sub>The Koti tab inside the RFQ: recommendation, reasons, discarded quotes, main risk and what to check (demo data; the module UI is in Spanish).</sub>
+</p>
+
 The rule behind the whole design: **the AI reads, understands and recommends; code calculates, validates and writes.** The AI does no arithmetic, and the agent has no tool that can write to Odoo.
 
 ## Under the hood

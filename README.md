@@ -38,6 +38,11 @@ Los 15 PDF son inventados y cubren casos difíciles a propósito: tablas desorde
 3. **El comprador presiona "Comparar con Koti".** Koti compara las alternativas con código, un agente investiga el historial y recomienda, y el resultado aparece en la pestaña Koti de la RFQ.
 4. **El comprador revisa y confirma** la orden en Odoo.
 
+<p align="center">
+  <img src="docs/img/odoo-koti.png" width="720" alt="Pestaña Koti en una RFQ de Odoo con la recomendación">
+  <br><sub>La pestaña Koti dentro de la RFQ: recomendación, razones, descartadas, riesgo y qué revisar (datos de demostración).</sub>
+</p>
+
 La regla de todo el diseño: **la IA lee, entiende y recomienda; el código calcula, valida y escribe.** La IA no hace cuentas, y el agente no tiene ninguna herramienta que escriba en Odoo.
 
 ## Lo que hay por dentro
