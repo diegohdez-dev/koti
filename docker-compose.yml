@@ -1,0 +1,48 @@
+# The project was called quote-comparator: the database volume keeps that name, so the
+# data survives the rename (see volumes at the end).
+name: koti
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    container_name: koti-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # The app. It has a profile, so "docker compose up -d" still starts only the database.
+  # Use it with: docker compose run --rm app <command>   (for example: list, scan data/quotes, costs)
+  app:
+    build: .
+    image: koti-app
+    profiles: ["app"]
+    env_file: .env
+    environment:
+      # Inside Docker "localhost" is the container itself: reach the database by its
+      # service name, and Odoo (which runs on this computer) through the host.
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      ODOO_URL: ${ODOO_URL_FROM_DOCKER:-http://host.docker.internal:8075}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data:ro
+      - ./evals:/app/evals
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
+    name: quote-comparator_db_data

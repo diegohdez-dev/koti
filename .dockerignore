@@ -1,0 +1,12 @@
+# Keep secrets and local files out of the image.
+.env
+.env.*
+.git
+.venv
+__pycache__
+.pytest_cache
+# Mounted at run time instead of copied.
+data
+evals
+docs
+tests
