@@ -4,8 +4,8 @@ Uses Chrome (or Edge) in headless mode, so nothing else needs to be installed.
 
     .venv\\Scripts\\python scripts\\build_docs.py
 
-Inputs:  docs/img/flujo-sistema.svg, docs/GUIA-DEL-CODIGO.md
-Outputs: docs/img/flujo-sistema.png, docs/GUIA-DEL-CODIGO.pdf
+Inputs:  docs/img/flujo-sistema.svg, docs/img/flujo-odoo.svg, docs/GUIA-DEL-CODIGO.md
+Outputs: docs/img/flujo-sistema.png, docs/img/flujo-odoo.png, docs/GUIA-DEL-CODIGO.pdf
 """
 
 import subprocess
@@ -54,10 +54,13 @@ def run(browser: Path, *args: str) -> None:
                    check=True, capture_output=True, timeout=120)
 
 
-def build_png(browser: Path) -> Path:
-    svg = DOCS / "img" / "flujo-sistema.svg"
+DIAGRAMS = {"flujo-sistema.svg": (1000, 1320), "flujo-odoo.svg": (1000, 1040)}  # the SVGs' width and height
+
+
+def build_png(browser: Path, name: str) -> Path:
+    svg = DOCS / "img" / name
     png = svg.with_suffix(".png")
-    width, height = 1000, 1320  # same as the SVG's width and height
+    width, height = DIAGRAMS[name]
     run(browser, f"--screenshot={png}", f"--window-size={width},{height}",
         "--force-device-scale-factor=2", "--hide-scrollbars", svg.as_uri())
     return png
@@ -81,7 +84,8 @@ def build_pdf(browser: Path) -> Path:
 
 def main() -> None:
     browser = find_browser()
-    print(f"Imagen: {build_png(browser)}")
+    for name in DIAGRAMS:
+        print(f"Imagen: {build_png(browser, name)}")
     print(f"PDF:    {build_pdf(browser)}")
 
 

@@ -15,7 +15,7 @@
   </defs>
 
   <rect width="1000" height="1320" fill="#FFFFFF"/>
-  <text x="500" y="42" text-anchor="middle" font-size="22" font-weight="600" fill="#2C2C2A">Comparador de cotizaciones con IA + Odoo</text>
+  <text x="500" y="42" text-anchor="middle" font-size="22" font-weight="600" fill="#2C2C2A">Koti: el núcleo (etapas 1 a 3)</text>
   <text x="500" y="66" text-anchor="middle" font-size="13" fill="#5F5E5A">Flujo completo, de la cotización en PDF a la orden de compra aprobada</text>
 
   <!-- ETAPA 1 -->
